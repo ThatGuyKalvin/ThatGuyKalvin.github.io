@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import headshot from '../assets/headshot.webp'
 import screenshot from '../assets/prosperotv.webp'
-import { education, links, person, roles, skills, work } from '../content'
+import { Changes } from '../Changes'
+import { education, goldibox, links, person, prosperotv as tv, roles, skills } from '../content'
 import './B.css'
 
 const START = 2014
@@ -14,19 +15,18 @@ type Show = {
   from: number; to: number; tone: string; img?: string; alt?: string; href?: string; hrefLabel?: string
 }
 
-const tv = work[0]
 const shows: Show[] = [
   ...roles.map((r, i) => ({
-    id: r.id, row: r.row, title: r.org, label: r.org, line: `${r.title} · ${r.dates} · ${r.city}`, text: r.summary,
-    from: r.from, to: r.to, tone: ['teal', 'indigo', 'rose', 'ochre'][i],
+    id: r.id, row: r.row, title: r.org, label: r.org, line: `${r.titles[0].title} · ${r.titles[0].dates}`, text: r.points[0],
+    from: r.from, to: r.to, tone: ['teal', 'indigo', 'rose', 'plum', 'ochre'][i],
   })),
   {
-    id: tv.id, row: 'Projects', title: tv.title, label: tv.title, line: `${tv.kind} · ${tv.year}`, text: tv.summary,
-    from: 2026.66, to: END, tone: 'sun', img: screenshot, alt: 'ProsperoTV’s Live TV screen', href: tv.link!.href, hrefLabel: tv.link!.label,
+    id: 'prosperotv', row: 'Projects', title: tv.title, label: tv.title, line: `Open source · ${tv.year}`, text: tv.summary,
+    from: 2026.66, to: END, tone: 'sun', img: screenshot, alt: 'ProsperoTV’s Live TV screen', href: tv.link.href, hrefLabel: tv.link.label,
   },
   ...education.map((e, i) => ({
-    id: e.id, row: 'Study', title: e.org, label: i ? 'Belfast Met' : e.org, line: e.dates, text: `${e.title}.`,
-    from: e.from, to: e.to, tone: ['green', 'plum'][i],
+    id: e.id, row: 'Study', title: e.org, label: e.short, line: e.dates, text: `${e.title}.`,
+    from: e.from, to: e.to, tone: ['green', 'ochre'][i],
   })),
 ]
 const rows = ['Work', 'Projects', 'Study']
@@ -48,8 +48,8 @@ export function DesignB() {
       <header className="top">
         <a href="#b" onClick={() => setId(null)}>{person.name}</a>
         <nav aria-label="Main">
-          <a href="#b-projects">Projects</a>
           <a href="#b-experience">Experience</a>
+          <a href="#b-projects">Projects</a>
           <a href="#b-contact">Contact</a>
         </nav>
       </header>
@@ -67,8 +67,8 @@ export function DesignB() {
               ) : (
                 <>
                   <h1>{person.name}</h1>
-                  <p className="line">{person.role} · {person.place}</p>
-                  <p>{person.headline}</p>
+                  <p className="line">{person.role}</p>
+                  <p>{person.intro}</p>
                 </>
               )}
               <p className="actions">
@@ -76,7 +76,7 @@ export function DesignB() {
                 {show ? (
                   <button className="btn quiet" onClick={() => setId(null)}>Back to intro</button>
                 ) : (
-                  <a className="btn" href="#b-projects">See my projects</a>
+                  <a className="btn" href="#b-experience">See my experience</a>
                 )}
               </p>
             </div>
@@ -121,6 +121,31 @@ export function DesignB() {
           </div>
         </section>
 
+        <section id="b-experience" className="wrap">
+          <h2>Experience</h2>
+          <div className="jobs">
+            {roles.map((r, i) => (
+              <article key={r.id}>
+                <div className={`tag ${['teal', 'indigo', 'rose', 'plum', 'ochre'][i]}`}>
+                  <h3>{r.org}</h3>
+                  <p>{r.about}, {r.city}</p>
+                </div>
+                <div>
+                  {r.titles.map((t) => <p key={t.title}><b>{t.title}</b> <span className="line">{t.dates}</span></p>)}
+                  <ul>{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
+                  {r.tech.length > 0 && <p className="line">{r.tech.join(', ')}</p>}
+                </div>
+              </article>
+            ))}
+            {education.map((e, i) => (
+              <article key={e.id}>
+                <div className={`tag ${['green', 'ochre'][i]}`}><h3>{e.org}</h3></div>
+                <div><p><b>{e.title}</b> <span className="line">{e.dates}</span></p></div>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section id="b-projects" className="wrap">
           <h2>Projects</h2>
           <article className="feature">
@@ -128,53 +153,29 @@ export function DesignB() {
             <div>
               <h3>{tv.title}</h3>
               <p>{tv.summary}</p>
-              <p>{tv.detail}</p>
-              <dl>{tv.facts!.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
-              <a className="btn" href={tv.link!.href}>{tv.link!.label}</a>
+              <p>{tv.ownership}</p>
+              <dl>{tv.facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+              <a className="btn" href={tv.link.href}>{tv.link.label}</a>
             </div>
           </article>
-          <div className="tiles">
-            {work.slice(1).map((w, i) => (
-              <article key={w.id} className={['teal', 'indigo', 'rose', 'green'][i]}>
-                <p>{w.kind}</p>
-                <h3>{w.title}</h3>
-                <p>{w.summary}</p>
-                <p className="tech">{w.tech.join(', ')}</p>
-                {w.link && <a href={w.link.href}>{w.link.label}</a>}
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="b-experience" className="wrap">
-          <h2>Experience</h2>
-          <div className="jobs">
-            {roles.map((r) => (
-              <article key={r.id}>
-                <h3>{r.org}</h3>
-                <p className="line">{r.title} · {r.dates}</p>
-                <ul>{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
-              </article>
-            ))}
-            {education.map((e) => (
-              <article key={e.id}>
-                <h3>{e.org}</h3>
-                <p className="line">{e.title} · {e.dates}</p>
-              </article>
-            ))}
-          </div>
+          <Changes />
+          <article className="gold green">
+            <h3>{goldibox.title}</h3>
+            <p>{goldibox.summary}</p>
+            <a href={goldibox.link.href}>{goldibox.link.label}</a>
+          </article>
         </section>
 
         <section className="wrap">
-          <h2>Tools</h2>
+          <h2>Skills</h2>
           <dl className="tools">{skills.map((s) => <div key={s.group}><dt>{s.group}</dt><dd>{s.items.join(', ')}</dd></div>)}</dl>
         </section>
       </main>
 
       <footer id="b-contact">
         <div>
-          <h2>Say hello</h2>
-          <p>{person.origin}</p>
+          <h2>Contact</h2>
+          <p>{person.about}</p>
         </div>
         <ul>
           <li><a className="btn" href={`mailto:${person.email}`}>{person.email}</a></li>

@@ -1,6 +1,7 @@
 import headshot from '../assets/headshot.webp'
 import screenshot from '../assets/prosperotv.webp'
-import { education, links, person, roles, skills, work } from '../content'
+import { Changes } from '../Changes'
+import { education, goldibox, links, person, prosperotv as tv, roles, skills } from '../content'
 import './C.css'
 
 // A gantry crane like Samson and Goliath in Belfast: one broad leg, one thin A-frame leg.
@@ -74,10 +75,10 @@ function Place({ city, line }: { city: 'Sydney' | 'Belfast'; line: string }) {
         {roles.filter((r) => r.city === city).map((r) => (
           <article key={r.id}>
             <h3>{r.org}</h3>
-            <p className="meta">{r.title}, {r.dates}</p>
-            <p>{r.summary}</p>
+            <p>{r.about}</p>
+            {r.titles.map((t) => <p className="meta" key={t.title}>{t.title}, {t.dates}</p>)}
             <ul>{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
-            <p className="meta">{r.tech.join(', ')}</p>
+            {r.tech.length > 0 && <p className="meta">{r.tech.join(', ')}</p>}
           </article>
         ))}
         {city === 'Belfast' && (
@@ -92,7 +93,6 @@ function Place({ city, line }: { city: 'Sydney' | 'Belfast'; line: string }) {
 }
 
 export function DesignC() {
-  const [tv, goldibox] = work
   return (
     <div className="c">
       <a className="skip" href="#c-main">Skip to content</a>
@@ -101,39 +101,40 @@ export function DesignC() {
         <header>
           <a href="#c">{person.name}</a>
           <nav aria-label="Main">
-            <a href="#c-projects">Projects</a>
             <a href="#c-sydney">Experience</a>
+            <a href="#c-projects">Projects</a>
             <a href="#c-contact">Contact</a>
           </nav>
         </header>
         <div className="title" id="c-main" tabIndex={-1}>
-          <h1>I learned to build software in Belfast. Now I do it in Sydney.</h1>
-          <p>{person.role}, working on payments, healthcare and an open-source TV app.</p>
+          <h1>Engineering manager and .NET engineer. Belfast, then Sydney.</h1>
+          <p>{person.intro}</p>
         </div>
         <Harbour />
       </div>
 
+        <Place city="Sydney" line="Brokerage, 2023 to now" />
+        <Place city="Belfast" line="Healthcare software and a degree, 2014 to 2023" />
         <section id="c-projects" className="projects">
           <article className="tv">
             <div>
               <h2>{tv.title}</h2>
               <p>{tv.summary}</p>
-              <p>{tv.detail}</p>
-              <a className="btn" href={tv.link!.href}>{tv.link!.label}</a>
+              <p>{tv.ownership}</p>
+              <a className="btn" href={tv.link.href}>{tv.link.label}</a>
             </div>
-            <img src={screenshot} alt="ProsperoTV’s Live TV screen: a grid of channels drawn as small television sets" width="1440" height="810" />
+            <img src={screenshot} alt="ProsperoTV’s Live TV screen: a grid of channels drawn as small television sets" width="1440" height="810" loading="lazy" />
           </article>
-          <dl>{tv.facts!.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+          <dl>{tv.facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+          <Changes as="h3" />
           <article className="gold">
             <h3>{goldibox.title}</h3>
             <p>{goldibox.summary}</p>
-            <a href={goldibox.link!.href}>{goldibox.link!.label}</a>
+            <a href={goldibox.link.href}>{goldibox.link.label}</a>
           </article>
         </section>
-        <Place city="Sydney" line="Finance, since 2023" />
-        <Place city="Belfast" line="Healthcare, a degree and a game server, 2014 to 2023" />
         <section className="tools">
-          <h2>Tools</h2>
+          <h2>Skills</h2>
           <dl>{skills.map((s) => <div key={s.group}><dt>{s.group}</dt><dd>{s.items.map((i) => <span key={i}>{i}</span>)}</dd></div>)}</dl>
         </section>
       </main>
@@ -141,8 +142,8 @@ export function DesignC() {
       <footer id="c-contact">
         <img src={headshot} alt="Kalvin Johnston" width="800" height="800" loading="lazy" />
         <div>
-          <h2>Write to me</h2>
-          <p>{person.origin}</p>
+          <h2>Contact</h2>
+          <p>{person.about}</p>
           <a className="mail" href={`mailto:${person.email}`}>{person.email}</a>
           <ul>{links.map((l) => <li key={l.label}><a href={l.href}>{l.label}</a></li>)}</ul>
         </div>

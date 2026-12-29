@@ -9,7 +9,7 @@
 
 * { box-sizing: border-box; min-width: 0 }
 body { margin: 0; overflow-x: clip }
-h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0 }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0 }
 ul, ol { list-style: none }
 h1, h2, h3 { text-wrap: balance }
 p, li { text-wrap: pretty }
@@ -24,6 +24,17 @@ a:hover { text-decoration-thickness: 2px }
 
 @media (prefers-reduced-motion: no-preference) { :root { scroll-behavior: smooth } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
+
+/* Shared: one ProsperoTV change, with its before and after times */
+.changes {
+  & li { display: flex; flex-direction: column; gap: 0.6rem }
+  & :is(h3, h4) { font-size: 1.1875rem; line-height: 1.2; font-weight: 650 }
+  & .ba { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 1rem; font-size: 1.0625rem; font-weight: 600 }
+  & .ba span { display: flex; flex-direction: column; justify-content: space-between }
+  & .ba i { font-style: normal; font-weight: 400; font-size: 0.9375rem }
+  & .ba b { font-size: 1.6rem; line-height: 1.15; font-weight: 750 }
+  & a { align-self: start; margin-top: auto; padding: 0.35rem 0; font-weight: 600 }
+}
 
 /* Preview only: this bar is not part of any design. */
 .switcher {

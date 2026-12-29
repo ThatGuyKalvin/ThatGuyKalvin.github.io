@@ -1,14 +1,15 @@
-// The proposed copy. All three designs read from here, so choosing a design never changes the words.
+// All three designs read their words from here.
+// Keep every claim traceable to the résumé or a merged pull request.
 
 export const person = {
   name: 'Kalvin Johnston',
-  role: 'Full-stack software engineer',
+  role: 'Engineering Manager, Blueberry Markets',
   place: 'Sydney',
-  headline: 'I build payment systems, healthcare platforms and the odd TV app.',
+  headline: 'Engineering manager for onboarding, identity and CMS at Blueberry Markets.',
   intro:
-    'I’m a full-stack software engineer in Sydney, working mostly in .NET, SQL and TypeScript. By day I build for a global broker. In my own time I maintain an open-source app for PlayStation 5.',
-  origin:
-    'I started in 2014, making maps for Grand Theft Auto: San Andreas, and fell into programming from there. When I’m not at a computer I’m usually swimming, in the gym or out with friends.',
+    'I lead the services new clients meet first at a Sydney CFD broker: sign-up, KYC checks, single sign-on and the public website. I became engineering manager in July 2026 and still write code. Before that I integrated payment providers at IC Markets, and built .NET services and Azure infrastructure for healthcare at NantHealth.',
+  about:
+    'I started programming in 2014, on a GTA: San Andreas multiplayer server. Outside work I swim and go to the gym.',
   email: 'kalvin4467@hotmail.co.uk',
 }
 
@@ -17,181 +18,181 @@ export const links = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/kalvin-johnston/' },
 ]
 
-export type Work = {
-  id: string
-  title: string
-  kind: string
-  year: string
-  summary: string
-  detail?: string
-  facts?: { value: string; label: string }[]
-  tech: string[]
-  link?: { label: string; href: string }
-}
-
-export const work: Work[] = [
-  {
-    id: 'prosperotv',
-    title: 'ProsperoTV',
-    kind: 'Open source',
-    year: '2026',
-    summary:
-      'A native TV player for PlayStation 5 homebrew. I maintain it with a small group of contributors.',
-    detail:
-      'A provider can list 250,000 channels. The app reads that list as it downloads and keeps about 300 bytes for each channel, so it never holds the whole file in memory.',
-    facts: [
-      { value: '37,000+', label: 'release downloads' },
-      { value: '20', label: 'releases' },
-      { value: '4K HDR', label: 'hardware playback' },
-    ],
-    tech: ['C++20', 'SQLite', 'OpenGL'],
-    link: { label: 'ProsperoTV on GitHub', href: 'https://github.com/ThatGuyKalvin/ProsperoTV' },
-  },
-  {
-    id: 'goldibox',
-    title: 'Goldibox',
-    kind: 'Personal project',
-    year: '2026',
-    summary:
-      'An advert-free player for your own TV playlists on iPhone, iPad and Mac, with a programme guide, picture in picture and AirPlay.',
-    tech: ['iOS', 'macOS'],
-    link: { label: 'Goldibox website', href: 'https://goldibox.kalvin.dev/' },
-  },
-  {
-    id: 'payments',
-    title: 'Deposits and withdrawals',
-    kind: 'IC Markets',
-    year: '2023',
-    summary:
-      'Payment systems that move clients’ money in and out of a trading platform, in ordinary currencies and in crypto.',
-    tech: ['.NET', 'T-SQL', 'JavaScript', 'AWS'],
-  },
-  {
-    id: 'swiftid',
-    title: 'SwiftID',
-    kind: 'IC Markets',
-    year: '2023',
-    summary:
-      'An API that connects the platform to an identity-checking service, so new clients can pass “know your customer” rules.',
-    tech: ['.NET 6', 'T-SQL'],
-  },
-  {
-    id: 'document-exchange',
-    title: 'Document Exchange',
-    kind: 'NantHealth',
-    year: '2019',
-    summary:
-      'A web app where US clinical and insurance staff view, create, edit and send each other documents.',
-    tech: ['.NET', 'Vue', 'T-SQL'],
-  },
-]
-
 export type Role = {
   id: string
-  title: string
   org: string
+  about: string
   city: 'Sydney' | 'Belfast'
-  dates: string
+  titles: { title: string; dates: string }[]
   from: number
-  to: number // 2028 = still running, past the "now" line
-  row: 'Work' | 'Study' | 'Projects'
-  summary: string
+  to: number // 2028 = current, runs past the "now" line
+  row: 'Work' | 'Projects'
   points: string[]
   tech: string[]
 }
 
 export const roles: Role[] = [
   {
-    id: 'icmarkets',
-    title: 'Software Engineer',
-    org: 'IC Markets',
+    id: 'blueberry',
+    org: 'Blueberry Markets',
+    about: 'CFD broker',
     city: 'Sydney',
-    dates: 'Feb 2023 to now',
-    from: 2023.08,
+    titles: [
+      { title: 'Engineering Manager', dates: 'Jul 2026 to now' },
+      { title: 'Software Engineer', dates: 'May 2025 to Jul 2026' },
+    ],
+    from: 2025.33,
     to: 2028,
     row: 'Work',
-    summary: 'New features for the web apps that clients and staff of a global broker use every day.',
     points: [
-      'Built deposit and withdrawal systems for ordinary currencies and crypto.',
-      'Integrated the Australian Securities Exchange (ASX) and an identity-checking service.',
-      'Moved microservices from .NET Framework 4.5 to .NET 6.',
+      'Own onboarding, identity and CMS: the services behind sign-up, KYC checks, single sign-on and the public website.',
+      'Work as a player-coach, writing code in those services and elsewhere on the platform.',
     ],
-    tech: ['.NET', 'T-SQL', 'JavaScript', 'AWS', 'Octopus', 'Bamboo'],
+    tech: ['C#', '.NET', 'React', 'TypeScript', 'PostgreSQL'],
+  },
+  {
+    id: 'icmarkets',
+    org: 'IC Markets',
+    about: 'CFD broker',
+    city: 'Sydney',
+    titles: [{ title: 'Full-stack Software Engineer', dates: 'Feb 2023 to 2025' }],
+    from: 2023.08,
+    to: 2025.33,
+    row: 'Work',
+    points: [
+      'Integrated three payment providers over REST for crypto and credit card deposits and withdrawals.',
+      'Built payment processing forms and questionnaires.',
+      'Debugged and maintained a legacy codebase, with unit tests in NUnit.',
+      'Worked with the cloud team to take the infrastructure apart and rebuild it from the ground up for a new entity.',
+    ],
+    tech: ['C#', '.NET', 'SQL Server', 'JavaScript', 'AWS', 'NUnit'],
   },
   {
     id: 'nanthealth',
-    title: 'Graduate, then Software Engineer',
     org: 'NantHealth',
+    about: 'US healthcare software',
     city: 'Belfast',
-    dates: 'Jul 2021 to Jan 2023',
+    titles: [
+      { title: 'Software Engineer', dates: 'Sep 2022 to Jan 2023' },
+      { title: 'Graduate Software Engineer', dates: 'Jul 2021 to Sep 2022' },
+    ],
     from: 2021.5,
     to: 2023.05,
     row: 'Work',
-    summary: 'A new set of cloud-native web apps for US healthcare. Promoted in September 2022.',
     points: [
-      'Built an API and front end that healthcare partners use to retrieve patient data.',
-      'Wrote reusable Terraform modules and full delivery pipelines as the team moved to Azure.',
-      'Built event logging to the FHIR healthcare standard, and guided the team’s intern.',
+      'Wrote a server-side FHIR logging library with Event Hub integration, shipped in the internal .NET SDK.',
+      'Built a .NET application that moves Okta identity logs into persistent storage.',
+      'Built the header, footer and menu of a microfrontend portal with Vite and Webpack 5.',
+      'Wrote reusable Terraform modules for App Service, Function App, Event Hub, Key Vault and more.',
+      'Built the Azure DevOps templates for infrastructure, build, test and deploy during the move to Azure.',
+      'Wrote functional tests with Cucumber in TypeScript, and WireMock.',
     ],
-    tech: ['.NET 6', 'Vue 3', 'TypeScript', 'Azure', 'Terraform'],
+    tech: ['C#', '.NET', 'TypeScript', 'Vite', 'Azure', 'Terraform'],
   },
   {
     id: 'nanthealth-placement',
-    title: 'Associate Software Engineer',
     org: 'NantHealth',
+    about: 'US healthcare software',
     city: 'Belfast',
-    dates: 'Jun 2019 to Jun 2020',
+    titles: [{ title: 'Associate Software Engineer', dates: 'Jun 2019 to Jun 2020' }],
     from: 2019.42,
     to: 2020.5,
     row: 'Work',
-    summary: 'My year in industry, working on an established healthcare platform.',
     points: [
-      'Added features to Document Exchange, used by clinical and insurance staff.',
-      'Built scheduled email alerts for documents waiting on someone.',
-      'Helped move services to Kubernetes with Helm.',
+      'Built a .NET app that sends scheduled emails, deployed to Kubernetes as a cronjob.',
+      'Built the Vue 2 widget where users control their alert preferences.',
+      'Brought sealed-secrets to the applications on Kubernetes.',
+      'Wrote unit tests with NUnit and functional tests with Robot Framework in Python.',
     ],
-    tech: ['.NET Core', 'Vue', 'Kubernetes', 'Helm'],
+    tech: ['C#', '.NET', 'Vue 2', 'Kubernetes', 'NUnit', 'Robot Framework'],
   },
   {
     id: 'sarp',
-    title: 'Volunteer developer',
     org: 'San Andreas Roleplay',
+    about: 'Multiplayer game server',
     city: 'Belfast',
-    dates: 'Jun 2014 to Jun 2017',
+    titles: [{ title: 'Developer', dates: 'Jun 2014 to Jun 2017' }],
     from: 2014.42,
     to: 2017.5,
     row: 'Projects',
-    summary: 'Where I started: a multiplayer game mode with up to 500 people playing at once.',
     points: [
-      'Moved player data from text files to MySQL.',
-      'Built houses, cars, police factions and anticheat with ideas from the players.',
+      'Developed a roleplay game mode with 500 concurrent players.',
+      'Moved player data from text files to a normalised MySQL database.',
+      'Built mini-game events such as capture the flag, and took feature requests from players and admins.',
     ],
     tech: ['PAWN', 'MySQL'],
   },
 ]
 
+export type Change = { title: string; text: string; before?: string; after?: string; pr: number }
+
+export const prosperotv = {
+  title: 'ProsperoTV',
+  year: '2026',
+  summary:
+    'An open-source IPTV player for PS5 homebrew, written in C++20 with SQLite, OpenGL and FFmpeg. It ships with no channels; users add their own.',
+  ownership:
+    'I own the repository and cut the releases, and other people contribute code too. The changes below are my own pull requests, with timings taken on a PS5.',
+  facts: [
+    { value: '37,000+', label: 'release downloads' },
+    { value: '20', label: 'releases' },
+    { value: '93', label: 'GitHub stars' },
+  ],
+  link: { label: 'ProsperoTV on GitHub', href: 'https://github.com/ThatGuyKalvin/ProsperoTV' },
+  changes: [
+    {
+      title: 'Saving a large library',
+      before: 'Up to 105.6 s',
+      after: '6.5 s',
+      text: 'Saving about 200,000 films blocked the interface until it finished. The save is now one transaction, written beside the old file, and the interface no longer waits for it.',
+      pr: 126,
+    },
+    {
+      title: 'Seeking',
+      before: 'About 8.6 s',
+      after: '1.45 to 3.0 s',
+      text: 'Every seek tore down the decoder, presenter and network, then opened the file again. Seeks now move within the open video. Measured over nine seeks.',
+      pr: 66,
+    },
+    {
+      title: 'Time to first picture',
+      before: '780 ms',
+      after: 'About 400 ms',
+      text: 'The first frame was decoded in about 60 ms, then waited for the loading screen to finish. I added timing logs to find the wait, then cut it.',
+      pr: 62,
+    },
+    {
+      title: 'HDR colour',
+      text: 'HDR10 and HLG video played with red and blue swapped. The shader packed red into the low bits of the scanout word, where the display expects blue.',
+      pr: 77,
+    },
+    {
+      title: 'Server failover',
+      text: 'An account can hold up to 16 server addresses and switches when one stops answering. The database migration keeps favourites, history and locks.',
+      pr: 114,
+    },
+  ] as Change[],
+}
+
+export const prUrl = (n: number) => `https://github.com/ThatGuyKalvin/ProsperoTV/pull/${n}`
+
+export const goldibox = {
+  title: 'Goldibox',
+  year: '2026',
+  summary:
+    'An IPTV player for iPhone, iPad and Mac. It plays M3U playlists and Xtream accounts, with a programme guide, picture in picture and AirPlay.',
+  link: { label: 'Goldibox website', href: 'https://goldibox.kalvin.dev/' },
+}
+
 export const education = [
-  {
-    id: 'queens',
-    title: 'BEng Software Engineering, 2:1',
-    org: 'Queen’s University Belfast',
-    dates: '2017 to 2021',
-    from: 2017.7,
-    to: 2021.5,
-  },
-  {
-    id: 'met',
-    title: 'Extended Diploma in IT, D*D*D',
-    org: 'Belfast Metropolitan College',
-    dates: '2015 to 2017',
-    from: 2015.7,
-    to: 2017.5,
-  },
+  { id: 'queens', title: 'BEng Software Engineering', org: 'Queen’s University Belfast', short: 'Queen’s University Belfast', dates: 'Sep 2017 to Jul 2021', from: 2017.7, to: 2021.5 },
+  { id: 'met', title: 'Extended Diploma in IT', org: 'Belfast Metropolitan College', short: 'Belfast Met', dates: 'Sep 2015 to Sep 2017', from: 2015.7, to: 2017.65 },
 ]
 
 export const skills = [
-  { group: 'Back end', items: ['.NET and C#', 'T-SQL', 'Entity Framework', 'ActiveMQ and SQS'] },
-  { group: 'Front end', items: ['TypeScript', 'Vue', 'JavaScript', 'HTML and CSS'] },
-  { group: 'Cloud and delivery', items: ['Azure', 'AWS', 'Terraform', 'Kubernetes and Helm'] },
-  { group: 'Testing', items: ['NUnit', 'Selenium', 'Robot Framework'] },
+  { group: 'Back end', items: ['C# and .NET', 'Entity Framework', 'SQL Server and PostgreSQL', 'Node.js'] },
+  { group: 'Front end', items: ['TypeScript', 'JavaScript', 'React', 'Vue', 'Vite and Webpack'] },
+  { group: 'Cloud and delivery', items: ['Azure', 'AWS', 'Terraform', 'Kubernetes', 'Octopus and Bamboo'] },
+  { group: 'Testing', items: ['NUnit', 'Cucumber', 'WireMock', 'Selenium', 'Robot Framework'] },
+  { group: 'Native', items: ['C++20', 'SQLite', 'FFmpeg', 'OpenGL'] },
 ]

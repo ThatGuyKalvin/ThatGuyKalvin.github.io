@@ -13,7 +13,7 @@
   & .poster nav { display: flex; gap: clamp(1rem, 3vw, 2rem) }
   & .title { position: relative; z-index: 1; padding: clamp(1rem, 3vw, 2.5rem) var(--pad) 0 }
   & h1 { max-width: 17em; font-size: clamp(2.6rem, 1.2rem + 5.2vw, 5.75rem) }
-  & .title p { max-width: 34rem; margin-top: 1rem; font-size: 1.25rem; font-weight: 500 }
+  & .title p { max-width: 42rem; margin-top: 1rem; font-size: 1.125rem; font-weight: 500 }
   & .harbour { flex: 1 1 20rem; width: 100%; min-height: 20rem; margin: -1rem 0 -1px }
 
   & .sun { fill: light-dark(#fff3b8, #f4f1dc) } & .stars { fill: #fff; display: none }
@@ -28,21 +28,23 @@
   & main > section { padding: clamp(2.75rem, 6vw, 5.5rem) var(--pad) }
   & h2 { font-size: clamp(2.6rem, 1.6rem + 3.6vw, 4.75rem) }
   & h3 { font-size: 1.5rem; line-height: 1.2; font-weight: 750 }
-  & .projects { background: var(--sea); color: #fff; --focus: #fff }
   & .tv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 2rem clamp(1.5rem, 4vw, 4rem); align-items: center } & .tv > div { display: grid; gap: 1rem; justify-items: start } & .tv img { width: 100%; height: auto }
   & .projects dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.5rem; margin: clamp(2rem, 4vw, 3.5rem) 0 }
-  & .projects dl div { display: flex; flex-direction: column-reverse } & .projects dd { font-size: clamp(3rem, 2rem + 3vw, 5rem); color: var(--yellow) } & .projects dt { font-size: 1.125rem }
+  & .projects dl div { display: flex; flex-direction: column-reverse } & .projects dd { font-size: clamp(3rem, 2rem + 3vw, 5rem); color: light-dark(#0b5c8a, #ffc81f) } & .projects dt { font-size: 1.125rem }
+  & .changes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2.25rem 2rem; margin-bottom: clamp(2rem, 4vw, 3.5rem) }
+  & .changes li { grid-column: span 2; padding-top: 1rem; border-top: 4px solid var(--yellow) } & .changes li:nth-child(n + 4) { grid-column: span 3 }
+  & .ba b { color: light-dark(#0b5c8a, #ffc81f) }
   & .gold { display: grid; gap: 0.5rem; max-width: 44rem } & .gold a { justify-self: start; padding: 0.35rem 0; font-weight: 650 }
 
   & .place { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 1.5rem clamp(1.5rem, 4vw, 4rem) }
   & .head p { margin-top: 0.5rem; font-size: 1.1875rem; font-weight: 550; max-width: 16rem }
   & .jobs { display: grid; gap: 2.25rem } & .jobs article { display: grid; gap: 0.6rem; max-width: 44rem }
   & .jobs ul { padding-left: 1.1rem; list-style: disc } & .jobs li + li { margin-top: 0.3rem } & .meta { font-weight: 600; color: var(--meta) }
-  & .sydney { --meta: var(--soft) }
+  & .sydney { background: var(--sea); color: #fff; --focus: #fff; --meta: #ffd95c }
   & .belfast { background: light-dark(#ffc81f, #2a2f45); --meta: light-dark(#4d3b00, #ffd75e) }
   & .place.belfast h2 { color: light-dark(#06263b, #ffc81f) }
 
-  & .tools dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1.75rem; margin-top: 1.5rem } & .tools dt { font-weight: 700; margin-bottom: 0.35rem }
+  & .tools dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 1.75rem; margin-top: 1.5rem } & .tools dt { font-weight: 700; margin-bottom: 0.35rem }
   & .tools dd { font: inherit; color: var(--soft) } & .tools dd span { display: block }
 
   & footer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); background: var(--sea); color: #fff; --focus: #fff }
@@ -52,6 +54,7 @@
   @media (max-width: 760px) {
     & .poster { min-height: 0 } & .harbour { flex: none; height: 21rem; min-height: 0; margin-top: -4.5rem }
     & .harbour .belfast { transform: translate(385px, 190px) scale(0.58) } & .harbour .sydney { transform: translate(300px, 190px) scale(0.58) }
+    & .changes li, & .changes li:nth-child(n + 4) { grid-column: 1 / -1 }
     & .tv, & .place, & footer { grid-template-columns: minmax(0, 1fr) } & footer img { aspect-ratio: 5 / 4; object-position: 50% 25% }
   }
 }

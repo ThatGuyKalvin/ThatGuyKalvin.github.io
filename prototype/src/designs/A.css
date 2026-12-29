@@ -15,7 +15,7 @@
 
   & .hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); background: var(--field); color: #fff }
   & .hero > div { display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; padding: clamp(1.75rem, 4vw, 4rem) var(--pad) }
-  & .hero h1 { font-size: clamp(2.1rem, 1.1rem + 3.9vw, 4.75rem); line-height: 1.02 }
+  & .hero h1 { font-size: clamp(1.95rem, 1.1rem + 3.1vw, 3.9rem); line-height: 1.04 }
   & .hero p { max-width: 34rem; font-size: 1.1875rem }
   & .hero img { width: 100%; height: 100%; min-height: 22rem; max-height: 44rem; object-fit: cover; object-position: 50% 30% }
 
@@ -31,11 +31,17 @@
   & .row div > a { display: inline-block; padding: 0.25rem 0; font-weight: 600 }
   & .row ul { margin-top: 0.75rem; padding-left: 1.1rem; list-style: square; color: var(--soft) }
   & .row li { margin-top: 0.3rem }
+  & .soft { color: var(--soft) }
+  & .role { row-gap: 0 } & .role .body { grid-column: 2 } & .role .side { grid-column: 3; grid-row: 1 / span 2 } & .role .body ul { margin-bottom: 0.75rem }
+  & .side p + p { margin-top: 0.75rem }
   & .side { color: var(--soft) } & .side b { display: block; color: var(--ink); font-weight: 650 }
   & dl { display: grid; gap: 1rem } & dl div { display: flex; flex-direction: column-reverse }
   & dd { font-size: 1.75rem; color: var(--blue) } & dt { color: var(--soft) }
 
-  & .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 2rem; padding: 1.75rem 0 clamp(3rem, 7vw, 6rem) }
+  & .changes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2.25rem 2rem; padding-bottom: 2.25rem; border-bottom: 1px solid var(--rule) }
+  & .changes li { grid-column: span 2; padding-top: 1rem; border-top: 3px solid var(--ink) } & .changes li:nth-child(n + 4) { grid-column: span 3 }
+  & .ba b { color: var(--blue); font-stretch: 112% }
+  & .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 2rem; padding: 1.75rem 0 clamp(3rem, 7vw, 6rem) }
   & .tools h3 { font-size: 1.125rem; margin-bottom: 0.5rem }
 
   & footer { display: grid; gap: 1.5rem; padding: clamp(3rem, 7vw, 6rem) var(--pad) 8rem; background: var(--field); color: #fff; --focus: #fff }
@@ -46,16 +52,17 @@
   & footer ul { display: flex; gap: 1.5rem; font-weight: 600 } & footer li a { display: inline-block; padding: 0.6rem 0 }
 
   @media (max-width: 860px) {
+    & .changes li, & .changes li:nth-child(n + 4) { grid-column: 1 / -1 }
     & .row { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.75rem 1rem }
     & .side, & dl { grid-column: 2 }
+    & .role .side { grid-column: 2; grid-row: auto; margin-top: 0.75rem }
     & dl { grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)) }
     & .when { font-size: 1.5rem; line-height: 1.1 }
   }
   @media (max-width: 640px) {
     & .hero { grid-template-columns: minmax(0, 1fr) }
     & .hero img { min-height: 0; aspect-ratio: 5 / 4 }
-    & .row { grid-template-columns: minmax(0, 1fr) } & .side, & dl { grid-column: 1 }
-    & .rows .side { order: -1 } & .row .when { order: -2 }
+    & .row { grid-template-columns: minmax(0, 1fr) } & .side, & dl, & .role .side, & .role .body { grid-column: 1 }
     & .when { font-size: 1.0625rem; color: var(--blue) }
   }
   @media (max-width: 400px) { & .bar { font-size: 0.9375rem } & .bar nav { gap: 0.75rem } }

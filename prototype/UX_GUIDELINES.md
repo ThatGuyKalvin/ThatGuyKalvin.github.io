@@ -8,7 +8,7 @@ Links marked * were read as search excerpts, not in full. *(own)* marks our own 
 
 1. The first screen gives name, role, fields and links to work and contact. [NN/g, scrolling and attention](https://www.nngroup.com/articles/scrolling-and-attention/)*
 2. Headings make sense when read alone. [NN/g, layer-cake scanning](https://www.nngroup.com/articles/layer-cake-pattern-scanning/)*
-3. Show 3 to 5 projects. Each says what it is, who it is for and what was hard. [NN/g, portfolios](https://www.nngroup.com/articles/ux-design-portfolios/)* (written for UX roles)
+3. Experience first, then projects: he is a manager now. Projects say what was wrong, what changed and the measured result. [NN/g, portfolios](https://www.nngroup.com/articles/ux-design-portfolios/)* (written for UX roles)
 4. Job title, employer and dates stand out in every role. [Ladders eye tracking](https://www.bu.edu/com/files/2018/10/TheLadders-EyeTracking-StudyC2.pdf)* (résumés, vendor study)
 5. Link text names its destination, never "Learn more". [NN/g](https://www.nngroup.com/articles/learn-more-links/)*
 6. Plain English. [GOV.UK](https://www.gov.uk/guidance/content-design/writing-for-gov-uk)*
