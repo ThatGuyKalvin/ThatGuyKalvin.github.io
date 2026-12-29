@@ -9,37 +9,32 @@
 
 # Portfolio
 
-This is the source code for my personal portfolio webapp.
+The source of my portfolio, [kalvin.dev](https://www.kalvin.dev/). React and TypeScript, built with Vite and pre-rendered to static HTML.
 
-Dependencies:
-- vue/cli: v5.0.8
-- npm: v9.3.1
-- node: v18.14.1
+- `app/src/content.ts` holds every word on the site.
+- `app/src/Site.tsx` and `site.css` hold the page. It follows the system's light or dark theme.
+- [docs/UX_GUIDELINES.md](docs/UX_GUIDELINES.md) has the rules the design follows.
+- `infrastructure/terraform` sets up the Azure storage that hosts it.
 
-## Install
+## Develop
+
+Needs Node 22 or later.
+
 ```
+cd app
 npm ci
 npm run dev
 ```
 
-## Lint
+## Check
+
 ```
 npm run lint
-```
-
-## Prettier
-```
-npm run format
-```
-
-## Build
-```
-npm run build
-```
-
-## Test
-```
 npm run test:unit
-npm run test:e2e
-npm run test:e2e:dev
+npm run build
+npm run preview
 ```
+
+## Deploy
+
+A push to `main` deploys to production. A push to `feature/**` deploys to staging.

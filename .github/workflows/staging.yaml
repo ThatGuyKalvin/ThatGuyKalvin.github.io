@@ -66,7 +66,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v3
         with:
-          node-version: 16.x
+          node-version: 22.x
           cache: "npm"
           cache-dependency-path: './app/package-lock.json'
           
@@ -97,4 +97,5 @@ jobs:
           inlineScript: |
             cd app
             az storage blob upload-batch --account-name portfoliostgsa --destination '$web' --source 'dist' --overwrite
-            
+            # Uploading never deletes, so remove what the previous site left behind.
+            az storage blob delete-batch --account-name portfoliostgsa --source '$web' --pattern 'pdfs/*'
