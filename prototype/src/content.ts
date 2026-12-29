@@ -48,6 +48,7 @@ export const roles: Role[] = [
       'Lead three engineers as a player-coach, writing code in our own services and elsewhere on the platform.',
       'Responsible for client acquisition and the top of the funnel, and own the onboarding, identity and CMS services.',
       'Lead the Amplitude integration with the product owner and designer, tracking the funnel down to first deposit.',
+      'Worked on an agentic AI tool that automates white-label setup, including DNS across several cloud providers.',
       'Own the company design system, based on Untitled UI.',
     ],
     tech: ['C#', '.NET', 'React', 'TypeScript', 'PostgreSQL', 'Amplitude', 'Untitled UI'],
@@ -194,7 +195,7 @@ export const education = [
 export const skills = [
   { group: 'Back end', items: ['C# and .NET', 'Entity Framework', 'SQL Server and PostgreSQL', 'Node.js'] },
   { group: 'Front end', items: ['TypeScript', 'JavaScript', 'React', 'Vue', 'Vite and Webpack'] },
-  { group: 'Cloud and delivery', items: ['Azure', 'AWS', 'Terraform', 'Kubernetes', 'Octopus and Bamboo'] },
+  { group: 'Cloud and delivery', items: ['Azure', 'AWS', 'Cloudflare', 'Terraform', 'Kubernetes', 'Octopus and Bamboo'] },
   { group: 'Testing', items: ['NUnit', 'Cucumber', 'WireMock', 'Selenium', 'Robot Framework'] },
   { group: 'Native', items: ['C++20', 'SQLite', 'FFmpeg', 'OpenGL'] },
 ]
