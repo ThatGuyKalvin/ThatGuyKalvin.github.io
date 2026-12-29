@@ -7,7 +7,7 @@ export const person = {
   place: 'Sydney',
   headline: 'Engineering manager for onboarding, identity and CMS at Blueberry Markets.',
   intro:
-    'I lead the services new clients meet first at a Sydney CFD broker: sign-up, KYC checks, single sign-on and the public website. I became engineering manager in July 2026 and still write code. Before that I integrated payment providers at IC Markets, and built .NET services and Azure infrastructure for healthcare at NantHealth.',
+    'I lead three engineers at a Sydney CFD broker. We are responsible for client acquisition and the top of the funnel. I became engineering manager in July 2026 and still write code. Before that I integrated payment providers at IC Markets, and built .NET services and Azure infrastructure for healthcare at NantHealth.',
   about:
     'I started programming in 2014, on a GTA: San Andreas multiplayer server. Outside work I swim and go to the gym.',
   email: 'kalvin4467@hotmail.co.uk',
@@ -45,10 +45,12 @@ export const roles: Role[] = [
     to: 2028,
     row: 'Work',
     points: [
-      'Own onboarding, identity and CMS: the services behind sign-up, KYC checks, single sign-on and the public website.',
-      'Work as a player-coach, writing code in those services and elsewhere on the platform.',
+      'Lead three engineers as a player-coach, writing code in our own services and elsewhere on the platform.',
+      'Responsible for client acquisition and the top of the funnel, and own the onboarding, identity and CMS services.',
+      'Lead the Amplitude integration with the product owner and designer, tracking the funnel down to first deposit.',
+      'Own the company design system, based on Untitled UI.',
     ],
-    tech: ['C#', '.NET', 'React', 'TypeScript', 'PostgreSQL'],
+    tech: ['C#', '.NET', 'React', 'TypeScript', 'PostgreSQL', 'Amplitude', 'Untitled UI'],
   },
   {
     id: 'icmarkets',
